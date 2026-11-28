@@ -89,6 +89,7 @@ jobs:
 
       - name: Trigger Renovate rescan
         if: success()
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
@@ -96,7 +97,7 @@ jobs:
           num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
                 --json number --jq '.[0].number')
           [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-          gh issue view "$num" --json body --jq .body > body.md
+          gh issue view "$num" --json body --jq .body > body.md || exit 0
           if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
             echo "Checkbox already ticked, a run is already requested"
             exit 0
