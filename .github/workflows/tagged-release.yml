@@ -45,13 +45,6 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
-      - name: Create GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,25 +86,33 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Trigger Renovate rescan
+      - name: Trigger Renovate rescan (optional)
         if: success()
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
-        continue-on-error: true
         run: |
+          # This step attempts to trigger a Renovate rescan
+          # It's not critical - Renovate will scan on its own schedule
           num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
                 --json number --jq '.[0].number')
-          [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-          gh issue view "$num" --json body --jq .body > body.md || { echo "Could not retrieve issue #$num"; exit 0; }
-          if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
-            echo "Checkbox already ticked, a run is already requested"
+          if [ -z "$num" ]; then
+            echo "No Renovate dashboard issue found - Renovate will rescan on schedule"
             exit 0
           fi
-          if ! grep -q -- '- \[ \] <!-- manual job -->' body.md; then
-            echo "Manual job checkbox not found in issue #$num"
+          
+          if ! gh issue view "$num" --json body --jq '.body | contains("manual job")' | grep -q true; then
+            echo "No manual job checkbox found - Renovate will rescan on schedule"
             exit 0
           fi
-          sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' body.md
-          gh issue edit "$num" --body-file body.md || echo "Warning: Could not update issue #$num"
-          echo "Attempted to tick manual job checkbox on issue #$num"
+          
+          # Try to trigger, but don't fail if it doesn't work
+          gh issue view "$num" --json body --jq .body > /tmp/body.md 2>/dev/null || exit 0
+          if grep -q '- \[x\] <!-- manual job -->' /tmp/body.md 2>/dev/null; then
+            echo "Renovate rescan already requested"
+            exit 0
+          fi
+          sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' /tmp/body.md 2>/dev/null || exit 0
+          gh issue edit "$num" --body-file /tmp/body.md 2>/dev/null || echo "Could not trigger manual Renovate rescan"
+          echo "Attempted to trigger Renovate rescan"
