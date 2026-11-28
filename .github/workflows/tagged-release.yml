@@ -37,6 +37,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      issues: write
     steps:
       - name: Create GitHub App Token
         id: app-token
@@ -91,7 +92,7 @@ jobs:
         if: success()
         continue-on-error: true
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
           num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
