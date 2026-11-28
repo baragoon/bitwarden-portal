@@ -89,9 +89,8 @@ jobs:
 
       - name: Trigger Renovate rescan
         if: success()
-        continue-on-error: true
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
