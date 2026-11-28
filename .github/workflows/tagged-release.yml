@@ -38,13 +38,6 @@ jobs:
       contents: read
       packages: write
     steps:
-      - name: Create GitHub App Token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.APP_CLIENT_ID }}
-          private-key: ${{ secrets.APP_PRIVATE_KEY }}
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -85,34 +78,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      - name: Trigger Renovate rescan (optional)
-        if: success()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          # This step attempts to trigger a Renovate rescan
-          # It's not critical - Renovate will scan on its own schedule
-          num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
-                --json number --jq '.[0].number')
-          if [ -z "$num" ]; then
-            echo "No Renovate dashboard issue found - Renovate will rescan on schedule"
-            exit 0
-          fi
-          
-          if ! gh issue view "$num" --json body --jq '.body | contains("manual job")' | grep -q true; then
-            echo "No manual job checkbox found - Renovate will rescan on schedule"
-            exit 0
-          fi
-          
-          # Try to trigger, but don't fail if it doesn't work
-          gh issue view "$num" --json body --jq .body > /tmp/body.md 2>/dev/null || exit 0
-          if grep -q '- \[x\] <!-- manual job -->' /tmp/body.md 2>/dev/null; then
-            echo "Renovate rescan already requested"
-            exit 0
-          fi
-          sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' /tmp/body.md 2>/dev/null || exit 0
-          gh issue edit "$num" --body-file /tmp/body.md 2>/dev/null || echo "Could not trigger manual Renovate rescan"
-          echo "Attempted to trigger Renovate rescan"
