@@ -37,8 +37,14 @@ jobs:
     permissions:
       contents: read
       packages: write
-      issues: write
     steps:
+      - name: Create GitHub App Token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+
       - name: Create GitHub App Token
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -90,13 +96,14 @@ jobs:
       - name: Trigger Renovate rescan
         if: success()
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
+        continue-on-error: true
         run: |
           num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
                 --json number --jq '.[0].number')
           [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-          gh issue view "$num" --json body --jq .body > body.md || { echo "Could not retrieve issue"; exit 0; }
+          gh issue view "$num" --json body --jq .body > body.md || { echo "Could not retrieve issue #$num"; exit 0; }
           if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
             echo "Checkbox already ticked, a run is already requested"
             exit 0
@@ -106,5 +113,5 @@ jobs:
             exit 0
           fi
           sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' body.md
-          gh issue edit "$num" --body-file body.md || echo "Warning: Could not update issue"
+          gh issue edit "$num" --body-file body.md || echo "Warning: Could not update issue #$num"
           echo "Attempted to tick manual job checkbox on issue #$num"
