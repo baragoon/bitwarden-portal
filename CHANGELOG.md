@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.1.2](https://github.com/baragoon/bitwarden-portal/compare/v1.1.1...v1.1.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* add issues:write permission to release-please workflow ([4ae29b7](https://github.com/baragoon/bitwarden-portal/commit/4ae29b7c817e2c383ff4c88033af63be22ad500d))
+* add issues:write permission to tagged-release job ([9a935cf](https://github.com/baragoon/bitwarden-portal/commit/9a935cff48b4f9c837d2774e3455c606412584e9))
+* allow renovate rescan to fail gracefully ([a3d2b18](https://github.com/baragoon/bitwarden-portal/commit/a3d2b18eaa09754a3ddb2dece88a322c6561595b))
+* allow renovate trigger to continue on error ([21f9592](https://github.com/baragoon/bitwarden-portal/commit/21f9592e8837f2df8cade50763e0523efc4601a9))
+* allow renovate trigger to continue on error ([3b8ca75](https://github.com/baragoon/bitwarden-portal/commit/3b8ca756364a3d606653d3787d5dafe60c8f0679))
+* **deps:** update dependency @bitwarden/cli to v2026.11.2 ([#40](https://github.com/baragoon/bitwarden-portal/issues/40)) ([c947621](https://github.com/baragoon/bitwarden-portal/commit/c947621c73b95c1bbe33e280e1bb3722e4d5d43e))
+* explicitly specify repository for app token scope ([2d7fd63](https://github.com/baragoon/bitwarden-portal/commit/2d7fd633c2230087ddb167a4e7ed5b4381cba9cf))
+* rely on inherited permissions from release-please workflow ([5298df1](https://github.com/baragoon/bitwarden-portal/commit/5298df13940f423485452d34e0463f25fa398f85))
+* remove problematic renovate trigger step ([3dcb25c](https://github.com/baragoon/bitwarden-portal/commit/3dcb25c97f6f7b399a717690732f367bad6185c5))
+* simplify renovate trigger with better error handling ([9771f41](https://github.com/baragoon/bitwarden-portal/commit/9771f410e846b56bf5488ae61825d5000059904e))
+* update release-please configuration and add manifest file ([c03c327](https://github.com/baragoon/bitwarden-portal/commit/c03c327f7a834b26ebd321332c9dbb692f4fab8f))
+* use app token for renovate rescan again ([629f2a2](https://github.com/baragoon/bitwarden-portal/commit/629f2a288c4628dd0e8374338f07045c624a6e5e))
+* use github app token for renovate issue updates ([ef5b65e](https://github.com/baragoon/bitwarden-portal/commit/ef5b65e53dc1e802dd5206d788840b3a63cfa9bb))
+* use GITHUB_TOKEN directly for renovate trigger ([a4619d5](https://github.com/baragoon/bitwarden-portal/commit/a4619d5cc42484ede764aa5154831dfa431b759d))
+* use GITHUB_TOKEN for renovate rescan, handle errors gracefully ([d8d5548](https://github.com/baragoon/bitwarden-portal/commit/d8d5548147c0f658102becfeef7b504053c1dc49))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#37](https://github.com/baragoon/bitwarden-portal/issues/37)) ([c96c00c](https://github.com/baragoon/bitwarden-portal/commit/c96c00c9a4b7bffac53d86b99728b14c73df502f))
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#41](https://github.com/baragoon/bitwarden-portal/issues/41)) ([806a732](https://github.com/baragoon/bitwarden-portal/commit/806a732254b8b6e790c67a609ab59fa434026b4c))
+* **deps:** update dependency baragoon/bitwarden-portal to v1.1.1 ([faaac9b](https://github.com/baragoon/bitwarden-portal/commit/faaac9b300285e68b87f27a14dd4ca7298e1c7f2))
+* **deps:** update dependency node-forge to v1.4.5 ([#38](https://github.com/baragoon/bitwarden-portal/issues/38)) ([dea80d3](https://github.com/baragoon/bitwarden-portal/commit/dea80d3b9df8a75356dceb9d2ba56ce8aad6b3ef))
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#39](https://github.com/baragoon/bitwarden-portal/issues/39)) ([bffae03](https://github.com/baragoon/bitwarden-portal/commit/bffae03ddfb5629b66fe79094b384a6db2b724a8))
+* **deps:** update node.js to v26.15.1-alpine3.25 ([#42](https://github.com/baragoon/bitwarden-portal/issues/42)) ([feb09ed](https://github.com/baragoon/bitwarden-portal/commit/feb09ed9874e8392e8cfc65cadca92635308df3f))
+* prevent release-please duplicate runs by ignoring changelog updates ([1ae664f](https://github.com/baragoon/bitwarden-portal/commit/1ae664ffab431edb73c56187f16d771203195ce2))
+
 ## [1.1.1](https://github.com/baragoon/bitwarden-portal/compare/v1.1.0...v1.1.1) (2026-11-28)
 
 
