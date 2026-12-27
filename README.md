@@ -69,13 +69,14 @@ To restore your vault from the encrypted backup files, follow these instructions
 
    ```bash
    openssl enc -aes-256-cbc -d -pbkdf2 -pass pass:"<YOUR_ENCRYPTION_PASSWORD>" -in "<BACKUP_FILE.enc>" -out "<output_file_name.json>"
+   ```
 
-- Replace `<YOUR_ENCRYPTION_PASSWORD>` with the password you used to encrypt the backup.
+   - Replace `<YOUR_ENCRYPTION_PASSWORD>` with the password you used to encrypt the backup.
 
-- Replace `<BACKUP_FILE.enc>` with the name of your encrypted backup file.
-- Replace `<output_file_name.json>` with the desired name for the decrypted JSON output file.
+   - Replace `<BACKUP_FILE.enc>` with the name of your encrypted backup file.
+   - Replace `<output_file_name.json>` with the desired name for the decrypted JSON output file.
 
-1. **Import the Decrypted File**  
+3. **Import the Decrypted File**  
    After executing the command, the decrypted JSON file will be created in your current directory. You can then import this JSON file into your Bitwarden or Vaultwarden vault.  
    **Note**: If the vault already contains the same items, duplicates will be added to the vault.
 
@@ -132,26 +133,29 @@ The script uses the following environment variables for backup and restore confi
 
 ### Docker Compose with .env file
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.3 # x-release-please-version
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.3
         container_name: bitwarden-portal
         env_file: .env
         volumes:
             - your-backups-folder:/app/backups
         restart: unless-stopped
 ```
+<!-- x-release-please-end -->
 
 - Change `your-backups-folder` to your backup folder.
 - Create a `.env` file and set the variables. (See `.env.example` as reference)
 
 ### Docker Compose with env variables
 
+<!-- x-release-please-start-version -->
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.3 # x-release-please-version
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.3
         container_name: bitwarden-portal
         environment:
             # Put your cron schedule. 
@@ -175,7 +179,7 @@ services:
             - DEST_CLIENT_ID=user.xxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
             - DEST_CLIENT_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
             # Your source server domain/IP.
-            - DEST_SERVER=http://192.168.1.10:8888 # Can be https://vaultwarden.myserver.local if using self-signed certificate.
+            - DEST_SERVER=http://vaultwarden.lan:8888 # Can be https://vaultwarden.myserver.local if using self-signed certificate.
             # The users belongs to process and files.
             - PUID=1000
             - PGID=1000
@@ -189,6 +193,7 @@ services:
             - your-backups-folder:/app/backups
         restart: unless-stopped
 ```
+<!-- x-release-please-end -->
 
 - Change env variables to match your setup.
 - Change `your-backups-folder` to your backup folder.
@@ -212,9 +217,11 @@ GitHub Actions validates multi-architecture Docker builds for pull requests and 
 
 To republish an existing release tag, run the manual workflow from `main`:
 
+<!-- x-release-please-start-version -->
 ```bash
-gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.3 # x-release-please-version
+gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.3
 ```
+<!-- x-release-please-end -->
 
 ## Roadmap
 
