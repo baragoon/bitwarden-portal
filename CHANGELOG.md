@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.3](https://github.com/baragoon/bitwarden-portal/compare/v1.1.2...v1.1.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** override vulnerable transitive npm dependencies ([bbbcb04](https://github.com/baragoon/bitwarden-portal/commit/bbbcb041419b8bad23cd99edd7c2c3bce3787069))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency @koa/router to v16 ([#48](https://github.com/baragoon/bitwarden-portal/issues/48)) ([9136da8](https://github.com/baragoon/bitwarden-portal/commit/9136da8bf3b7c6cf590e27122dd174f3b17bb5ca))
+* **deps:** update dependency node-forge to v1.5.0 ([#49](https://github.com/baragoon/bitwarden-portal/issues/49)) ([2ba0279](https://github.com/baragoon/bitwarden-portal/commit/2ba027920a5213c8c08ccb5d04d3fbcba2c20e1a))
+* **deps:** update dependency papaparse to v5.7.2 ([#47](https://github.com/baragoon/bitwarden-portal/issues/47)) ([f8223a6](https://github.com/baragoon/bitwarden-portal/commit/f8223a68a3b35e11460cd735c60cbee2ab670770))
+
 ## [1.1.2](https://github.com/baragoon/bitwarden-portal/compare/v1.1.1...v1.1.2) (2026-12-27)
 
 
