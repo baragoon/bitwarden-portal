@@ -5,7 +5,7 @@
     "@bitwarden/cli": "2026.11.2"
   },
   "overrides": {
-    "@koa/router": "15.7.2",
+    "@koa/router": "16.0.0",
     "multer": "2.5.0",
     "node-forge": "1.4.5",
     "papaparse": "5.7.2",
