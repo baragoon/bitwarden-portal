@@ -2,9 +2,9 @@
 
 FROM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33
 ENV TZ="Europe/Berlin"
-RUN apk --no-cache add tzdata
+RUN apk upgrade --no-cache && apk add --no-cache tzdata
 WORKDIR /app
-RUN apk --no-cache add python3 curl bash ca-certificates openssl ncurses coreutils make gcc g++ libgcc linux-headers grep util-linux binutils findutils uuidgen wget unzip tar openssl jq bash
+RUN apk upgrade --no-cache && apk add --no-cache python3 curl bash ca-certificates openssl ncurses coreutils make gcc g++ libgcc linux-headers grep util-linux binutils findutils uuidgen wget unzip tar openssl jq bash
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev \
     && ln -s /app/node_modules/.bin/bw /usr/local/bin/bw \
