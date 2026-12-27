@@ -135,7 +135,7 @@ The script uses the following environment variables for backup and restore confi
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.1 # x-release-please-version
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.2 # x-release-please-version
         container_name: bitwarden-portal
         env_file: .env
         volumes:
@@ -151,7 +151,7 @@ services:
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.1 # x-release-please-version
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.2 # x-release-please-version
         container_name: bitwarden-portal
         environment:
             # Put your cron schedule. 
@@ -213,7 +213,7 @@ GitHub Actions validates multi-architecture Docker builds for pull requests and 
 To republish an existing release tag, run the manual workflow from `main`:
 
 ```bash
-gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.1 # x-release-please-version
+gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.2 # x-release-please-version
 ```
 
 ## Roadmap
