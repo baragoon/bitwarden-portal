@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.4](https://github.com/baragoon/bitwarden-portal/compare/v1.1.3...v1.1.4) (2026-12-28)
+
+
+### Miscellaneous Chores
+
+* **other:** pin trivy version on workflow and track with renovate ([e6ab0bc](https://github.com/baragoon/bitwarden-portal/commit/e6ab0bcd6946adba96e9b539fed065422d85c8c5))
+
 ## [1.1.3](https://github.com/baragoon/bitwarden-portal/compare/v1.1.2...v1.1.3) (2026-12-27)
 
 
