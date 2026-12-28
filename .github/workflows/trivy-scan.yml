@@ -8,7 +8,7 @@ on:
         required: false
         type: string
         default: 'latest'
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
 
 permissions:
   contents: read
