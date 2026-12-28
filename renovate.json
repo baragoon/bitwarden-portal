@@ -10,18 +10,6 @@
     "enabled": true,
     "schedule": ["before 4am on monday"]
   },
-  "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^README\\.md$/"],
-      "matchStrings": [
-        "ghcr\\.io/baragoon/bitwarden-portal:(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
-      ],
-      "datasourceTemplate": "github-tags",
-      "depNameTemplate": "baragoon/bitwarden-portal",
-      "versioningTemplate": "semver"
-    }
-  ],
   "packageRules": [
     {
       "matchDatasources": ["docker"],
@@ -29,13 +17,5 @@
       "versionCompatibility": "^(?<version>.+)$",
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(?:\\.(?<patch>\\d+))?-alpine(?<build>\\d+)\\.(?<revision>\\d+)$"
     },
-    {
-      "matchManagers": ["custom.regex"],
-      "matchPackageNames": ["baragoon/bitwarden-portal"],
-      "automerge": true,
-      "pinDigests": false,
-      "automergeType": "branch",
-      "ignoreTests": true
-    }
   ]
 }
