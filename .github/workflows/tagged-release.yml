@@ -21,6 +21,7 @@ on:
 permissions:
   contents: read
   issues: write
+  security-events: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -34,6 +35,8 @@ jobs:
   publish:
     name: Publish tagged Docker image
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ inputs.tag || github.ref_name }}
     permissions:
       contents: read
       packages: write
@@ -80,25 +83,10 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # - name: Trigger Renovate rescan
-      #   if: success()
-      #   continue-on-error: true
-      #   env:
-      #     GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      #     GH_REPO: ${{ github.repository }}
-      #   run: |
-      #     num=$(gh issue list --state open --search "Dependency Dashboard in:title" \
-      #           --json number --jq '.[0].number')
-      #     [ -z "$num" ] && { echo "No dashboard issue found"; exit 0; }
-      #     gh issue view "$num" --json body --jq .body > body.md || exit 0
-      #     if grep -q -- '- \[x\] <!-- manual job -->' body.md; then
-      #       echo "Checkbox already ticked, a run is already requested"
-      #       exit 0
-      #     fi
-      #     if ! grep -q -- '- \[ \] <!-- manual job -->' body.md; then
-      #       echo "Manual job checkbox not found in issue #$num"
-      #       exit 0
-      #     fi
-      #     sed -i 's/- \[ \] <!-- manual job -->/- [x] <!-- manual job -->/' body.md
-      #     gh issue edit "$num" --body-file body.md
-      #     echo "Ticked manual job checkbox on issue #$num"
+  scan:
+    name: Scan published Docker image
+    needs: publish
+    uses: ./.github/workflows/trivy-scan.yml
+    with:
+      tag: ${{ needs.publish.outputs.tag }}
+    secrets: inherit

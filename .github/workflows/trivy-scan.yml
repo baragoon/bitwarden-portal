@@ -1,9 +1,13 @@
 name: Trivy Image Security Scan
 
 on:
-  schedule:
-    # Run every Monday at 8:00 AM UTC
-    - cron: '0 8 * * 1'
+  workflow_call:
+    inputs:
+      tag:
+        description: 'Docker image tag to scan (defaults to latest)'
+        required: false
+        type: string
+        default: 'latest'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
@@ -16,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # https://github.com/marketplace/actions/docker-login
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -24,12 +27,11 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # https://github.com/marketplace/actions/aqua-security-trivy
       - name: Run Trivy vulnerability scanner on Docker image
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'image'
-          image-ref: 'ghcr.io/${{ github.repository }}:latest'
+          image-ref: "ghcr.io/${{ github.repository }}:${{ inputs.tag || 'latest' }}"
           format: 'sarif'
           output: 'trivy-image-results.sarif'
           version: 'v0.77.0'
