@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.5](https://github.com/baragoon/bitwarden-portal/compare/v1.1.4...v1.1.5) (2027-01-02)
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency node-forge to v1.6.0 ([#52](https://github.com/baragoon/bitwarden-portal/issues/52)) ([44876d4](https://github.com/baragoon/bitwarden-portal/commit/44876d45985ef33962e86b6f462041d43016153c))
+
 ## [1.1.4](https://github.com/baragoon/bitwarden-portal/compare/v1.1.3...v1.1.4) (2026-12-28)
 
 

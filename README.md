@@ -137,7 +137,7 @@ The script uses the following environment variables for backup and restore confi
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.4
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.5
         container_name: bitwarden-portal
         env_file: .env
         volumes:
@@ -155,7 +155,7 @@ services:
 ```yaml
 services:
     bitwarden-portal:
-        image: ghcr.io/baragoon/bitwarden-portal:v1.1.4
+        image: ghcr.io/baragoon/bitwarden-portal:v1.1.5
         container_name: bitwarden-portal
         environment:
             # Put your cron schedule. 
@@ -219,7 +219,7 @@ To republish an existing release tag, run the manual workflow from `main`:
 
 <!-- x-release-please-start-version -->
 ```bash
-gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.4
+gh workflow run tagged-release.yml --repo baragoon/bitwarden-portal --ref main -f tag=v1.1.5
 ```
 <!-- x-release-please-end -->
 
